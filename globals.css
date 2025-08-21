@@ -1,0 +1,51 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%; /* Предотвращает изменение размера текста в iOS */
+}
+html,
+body {
+  margin: 0px;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #17181c;
+  font-family: "Roboto-Regular", Helvetica, sans-serif;
+}
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+a {
+  text-decoration: none;
+}
+
+/* Улучшения для мобильных устройств */
+input, textarea, select {
+  font-size: 16px; /* Предотвращает zoom в iOS */
+}
+
+/* Убирает стандартные стили для input в iOS */
+input[type="tel"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+/* Улучшает производительность на мобильных */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Поддержка safe area для iPhone X и новее */
+@supports (padding: max(0px)) {
+  .frame {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}

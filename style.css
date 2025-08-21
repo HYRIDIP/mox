@@ -1,0 +1,510 @@
+/* Базовые стили для мобильных устройств */
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  position: relative;
+  background-color: #17181c;
+  border-radius: 20px;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.frame .container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 476px;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* Адаптивные стили для текста */
+.frame .text-wrapper {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1.00px;
+  font-family: "Roboto-Medium", Helvetica;
+  font-weight: 500;
+  color: #e7e7e7;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0.15px;
+  line-height: 24px;
+}
+
+.frame .p {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1.00px;
+  font-family: "Roboto-Regular", Helvetica;
+  font-weight: 400;
+  color: #ffffff70;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 22px;
+}
+
+/* Стили для поля ввода телефона */
+.phone-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: "Roboto-Regular", Helvetica;
+  font-weight: 400;
+  color: #e7e7e7;
+  font-size: 15px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.phone-input::placeholder {
+  color: #ffffff70;
+}
+
+/* Адаптивные стили для кнопки входа */
+.frame .button-2 {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 52px;
+  justify-content: center;
+  padding: 15px 0px;
+  align-self: stretch;
+  width: 100%;
+  background-color: #ffffff1f;
+  border-radius: 16px;
+  align-items: center;
+  position: relative;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.frame .button-2:active {
+  background-color: #007AFF !important;
+  transform: scale(0.98);
+}
+
+/* Стили для overlay с ошибкой */
+.error-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.error-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.error-message {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 24px 32px;
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: slideIn 0.3s ease;
+  border: none;
+}
+
+.error-text {
+  color: #e7e7e7;
+  font-family: "Roboto-Regular", Helvetica;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 20px;
+  margin-top: -1.00px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Адаптивные медиа-запросы для iPhone */
+@media only screen and (max-width: 428px) {
+  .frame {
+    padding: 16px;
+    border-radius: 0;
+  }
+  
+  .frame .container {
+    width: 100%;
+  }
+  
+  .frame .text-wrapper {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  
+  .frame .p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  
+  .frame .overlay {
+    height: 48px;
+  }
+  
+  .phone-input {
+    font-size: 16px;
+  }
+  
+  .frame .button-2 {
+    min-height: 56px;
+  }
+  
+  .error-message {
+    margin: 0 20px;
+    padding: 20px;
+  }
+  
+  .error-text {
+    font-size: 15px;
+    line-height: 20px;
+  }
+}
+
+/* Поддержка различных размеров экрана iPhone */
+@media only screen and (max-width: 375px) {
+  .frame .container-5 {
+    padding: 0px 80px;
+  }
+}
+
+@media only screen and (max-width: 320px) {
+  .frame {
+    padding: 12px;
+  }
+  
+  .frame .text-wrapper {
+    font-size: 15px;
+  }
+  
+  .frame .container-5 {
+    padding: 0px 60px;
+  }
+}
+
+/* Поддержка landscape режима */
+@media only screen and (max-height: 500px) and (orientation: landscape) {
+  .frame {
+    padding: 10px;
+    min-height: auto;
+  }
+  
+  .frame .container {
+    gap: 12px;
+  }
+}
+
+/* Улучшения для Safari на iOS */
+@supports (-webkit-touch-callout: none) {
+  .frame {
+    padding-bottom: constant(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .phone-input {
+    font-size: 16px;
+  }
+}
+
+/* Предотвращение выделения текста при тапе */
+.frame * {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.phone-input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Остальные существующие стили */
+.frame .div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.frame .div-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.frame .margin {
+  display: flex;
+  padding: 0px 0px 12px;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  align-self: stretch;
+  flex: 0 0 auto;
+}
+
+.frame .container-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.frame .overlay-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  z-index: 1;
+}
+
+.frame .overlay {
+  display: flex;
+  height: 52px;
+  align-items: flex-start;
+  gap: 4.26e-14px;
+  padding: 6px 12px;
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+  background-color: #ffffff17;
+  border-radius: 16px;
+}
+
+.frame .container-wrapper {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0px 8px 0px 0px;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  align-self: stretch;
+  flex: 0 0 auto;
+}
+
+.frame .button-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+}
+
+.frame .button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.frame .component {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.frame .text-wrapper-2 {
+  position: relative;
+  width: fit-content;
+  font-family: "Roboto-Regular", Helvetica;
+  font-weight: 400;
+  color: #e7e7e7;
+  font-size: 15px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.frame .container-3 {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  position: relative;
+}
+
+.frame .container-4 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 12px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  z-index: 0;
+}
+
+.frame .text-wrapper-4 {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1.00px;
+  font-family: "Roboto-Regular", Helvetica;
+  font-weight: 400;
+  color: #ffffff47;
+  font-size: 13px;
+  letter-spacing: -0.08px;
+  line-height: 16px;
+}
+
+.frame .container-5 {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px 119.87px 0px 119.86px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.frame .text-wrapper-5 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.00px;
+  font-family: "Roboto-Medium", Helvetica;
+  font-weight: 500;
+  color: #ffffff47;
+  font-size: 17px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 22px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.frame .container-6 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 476px;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.frame .component-2 {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 32px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 1;
+  border-radius: 10px;
+}
+
+.frame .text {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.00px;
+  font-family: "Roboto-Medium", Helvetica;
+  font-weight: 500;
+  color: #007aff;
+  font-size: 14px;
+  text-align: center;
+  letter-spacing: 0.15px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.frame .overlap-group-wrapper {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  z-index: 0;
+}
+
+.frame .overlap-group {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.frame .text-wrapper-6 {
+  font-family: "Roboto-Regular", Helvetica;
+  font-weight: 400;
+  color: #ffffff70;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 16px;
+}
+
+.frame .link {
+  display: contents;
+}
+
+.frame .text-wrapper-7,
+.frame .text-wrapper-8,
+.frame .text-wrapper-9,
+.frame .text-wrapper-10,
+.frame .text-wrapper-11 {
+  font-family: "Roboto-Regular", Helvetica;
+  font-weight: 400;
+  color: #e7e7e7;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 16px;
+}
+
+.frame .text-wrapper-9 {
+  color: #ffffff70;
+}
